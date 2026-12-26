@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --realm-bg: #08060a;
+  --realm-bg-rgb: 8 6 10;
+  --realm-surface: #131018;
+  --realm-surface-rgb: 19 16 24;
+  --realm-surface-2: #1c1623;
+  --realm-surface-2-rgb: 28 22 35;
+  --realm-text: #f5eef2;
+  --realm-text-rgb: 245 238 242;
+  --realm-muted: #a99db0;
+  --realm-muted-rgb: 169 157 176;
+  --realm-accent: #e4a7c2;
+  --realm-accent-rgb: 228 167 194;
+  --realm-accent-2: #d8b48a;
+  --realm-accent-2-rgb: 216 180 138;
+  --realm-border: rgba(245, 238, 242, 0.11);
+}
+
+/* Nosotros — vibra Lil Peep nocturna, rosa/lila tenue y crema */
+[data-realm='home'] {
+  --realm-bg: #08060a;
+  --realm-bg-rgb: 8 6 10;
+  --realm-surface: #131018;
+  --realm-surface-rgb: 19 16 24;
+  --realm-surface-2: #1c1623;
+  --realm-surface-2-rgb: 28 22 35;
+  --realm-text: #f5eef2;
+  --realm-text-rgb: 245 238 242;
+  --realm-muted: #a99db0;
+  --realm-muted-rgb: 169 157 176;
+  --realm-accent: #e4a7c2;
+  --realm-accent-rgb: 228 167 194;
+  --realm-accent-2: #d8b48a;
+  --realm-accent-2-rgb: 216 180 138;
+  --realm-border: rgba(245, 238, 242, 0.11);
+}
+
+/* Cuando dudes — punk romántico, papel y rojo */
+[data-realm='dudas'] {
+  --realm-bg: #0b090a;
+  --realm-bg-rgb: 11 9 10;
+  --realm-surface: #171314;
+  --realm-surface-rgb: 23 19 20;
+  --realm-surface-2: #221b1d;
+  --realm-surface-2-rgb: 34 27 29;
+  --realm-text: #f4ede3;
+  --realm-text-rgb: 244 237 227;
+  --realm-muted: #b0a39d;
+  --realm-muted-rgb: 176 163 157;
+  --realm-accent: #d6364c;
+  --realm-accent-rgb: 214 54 76;
+  --realm-accent-2: #f4ede3;
+  --realm-accent-2-rgb: 244 237 227;
+  --realm-border: rgba(244, 237, 227, 0.18);
+}
+
+/* Tregua — amarillo suave y ondas lentas */
+[data-realm='tregua'] {
+  --realm-bg: #0d0c08;
+  --realm-bg-rgb: 13 12 8;
+  --realm-surface: #191710;
+  --realm-surface-rgb: 25 23 16;
+  --realm-surface-2: #242116;
+  --realm-surface-2-rgb: 36 33 22;
+  --realm-text: #f5eed6;
+  --realm-text-rgb: 245 238 214;
+  --realm-muted: #b5ad92;
+  --realm-muted-rgb: 181 173 146;
+  --realm-accent: #e8cf82;
+  --realm-accent-rgb: 232 207 130;
+  --realm-accent-2: #f5eed6;
+  --realm-accent-2-rgb: 245 238 214;
+  --realm-border: rgba(232, 207, 130, 0.2);
+}
+
+/* Recuerdos — naranja atardecer y hojas */
+[data-realm='felices'] {
+  --realm-bg: #0d0907;
+  --realm-bg-rgb: 13 9 7;
+  --realm-surface: #19120e;
+  --realm-surface-rgb: 25 18 14;
+  --realm-surface-2: #241913;
+  --realm-surface-2-rgb: 36 25 19;
+  --realm-text: #f7efe6;
+  --realm-text-rgb: 247 239 230;
+  --realm-muted: #b8a391;
+  --realm-muted-rgb: 184 163 145;
+  --realm-accent: #f09a59;
+  --realm-accent-rgb: 240 154 89;
+  --realm-accent-2: #d8b46a;
+  --realm-accent-2-rgb: 216 180 106;
+  --realm-border: rgba(240, 154, 89, 0.22);
+}
+
+/* Calma — formas redondas y acolchadas, azul verdoso y crema */
+[data-realm='calma'] {
+  --realm-bg: #071417;
+  --realm-bg-rgb: 7 20 23;
+  --realm-surface: #102429;
+  --realm-surface-rgb: 16 36 41;
+  --realm-surface-2: #173238;
+  --realm-surface-2-rgb: 23 50 56;
+  --realm-text: #f2eadc;
+  --realm-text-rgb: 242 234 220;
+  --realm-muted: #9eb7b6;
+  --realm-muted-rgb: 158 183 182;
+  --realm-accent: #7bbcb4;
+  --realm-accent-rgb: 123 188 180;
+  --realm-accent-2: #f2eadc;
+  --realm-accent-2-rgb: 242 234 220;
+  --realm-border: rgba(242, 234, 220, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--realm-bg);
+}
+
+body {
+  background-color: var(--realm-bg);
+  color: var(--realm-text);
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Grano sutil de película 35mm para dar textura táctil sin saturar */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Textura sutil de papel y trama para el universo "Cuando dudes" (punk romántico) */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(244, 237, 227, 0.07) 1px, transparent 1px),
+    linear-gradient(125deg, rgba(214, 54, 76, 0.05), transparent 52%, rgba(244, 237, 227, 0.04));
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Utilidades 3D para las tarjetas giratorias y Polaroids */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Perforaciones laterales de película 35mm */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 12px,
+    rgba(247, 239, 230, 0.16) 12px,
+    rgba(247, 239, 230, 0.16) 24px,
+    transparent 24px,
+    transparent 38px
+  );
+  height: 7px;
+  border-radius: 2px;
+}
+
+/* Scrollbar limpia y discreta */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 230, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 239, 230, 0.28);
+}
+
+/* Foco accesible */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--realm-accent);
+  outline-offset: 2px;
+}
+
+/* Respeto a usuarios que prefieren movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
